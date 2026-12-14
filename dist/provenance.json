@@ -1,0 +1,12 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "builder": "GitHub Actions-style local simulation",
+  "source_commit": "a7c91ef",
+  "dependencies": "pinned in app/dependency-manifest.json",
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "artifact": "northstar-dispatch.tar.gz",
+  "sha256": "197fefec36576ad8dcb2d057eaeed5c4d01254ce60d15895224329ee982cbe7b",
+  "build_type": "https://slsa.dev/container-based-build/v1",
+  "attestation_status": "fixture"
+}

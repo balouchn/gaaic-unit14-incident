@@ -1,0 +1,12 @@
+{
+  "scenario": "IR-2026-014",
+  "declared_at": "2026-12-14T15:18:06Z",
+  "severity": "SEV-1",
+  "roles": {
+    "Incident Commander": "@simulated-incident-commander",
+    "Communications Lead": "@simulated-comms",
+    "Operations/Investigation": "@simulated-operations",
+    "Scribe": "@simulated-scribe"
+  },
+  "synthetic": true
+}

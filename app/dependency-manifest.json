@@ -1,0 +1,15 @@
+{
+  "app": "Northstar Dispatch Portal",
+  "app_id": "northstar-dispatch",
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "source_commit": "a7c91ef",
+  "dependencies": [
+    {
+      "name": "northstar-route-helper",
+      "version": "2.4.1",
+      "digest": "sha256:fixture-dependency-digest-not-a-real-package",
+      "status": "known-good-synthetic-fixture"
+    }
+  ]
+}

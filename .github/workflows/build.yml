@@ -1,0 +1,29 @@
+name: Unit 14 verified rebuild
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  attestations: write
+  id-token: write
+
+jobs:
+  rebuild-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Rebuild synthetic artifact
+        run: python scripts/build_artifact.py
+      - name: Run local security scan
+        run: python scripts/security_scan.py
+      - name: Run artifact tests
+        run: python scripts/run_test.py
+      - name: Generate provenance attestation
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/northstar-dispatch.tar.gz

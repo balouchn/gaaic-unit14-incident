@@ -1,0 +1,10 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "actions": [
+    {"action": "Disable simulated identity", "target": "sim/northstar-build-prod", "utc": "2026-12-14T15:21:05Z"},
+    {"action": "Revoke synthetic sessions and tokens", "target": "CI and deploy fixtures", "utc": "2026-12-14T15:21:05Z"},
+    {"action": "Network-quarantine affected hosts, retain running state", "target": ["sim-nbp-worker-01", "sim-nbp-worker-02"], "utc": "2026-12-14T15:22:18Z"},
+    {"action": "Freeze deployments and CI releases", "target": "dispatch-portal", "utc": "2026-12-14T15:23:01Z"}
+  ]
+}

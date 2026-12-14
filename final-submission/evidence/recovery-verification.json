@@ -1,0 +1,11 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "clean_artifact": true,
+  "restore_point_verified": true,
+  "rto_target_met": true,
+  "rpo_target_met": true,
+  "implant_verified_absent": true,
+  "recovery_declared_at": "2026-12-14T15:52:37Z",
+  "confirmed_by": "@simulated-incident-commander"
+}

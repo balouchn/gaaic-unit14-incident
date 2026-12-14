@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unit 14 Lab</title>
+<style>
+:root{--bg:#F6F4FC;--panel:#fff;--ink:#211B38;--mut:#6A6388;--line:#E4DEFB;--acc:#5B21B6;--acc2:#7C3AED;--good:#0F7B55}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Carlito','Segoe UI',system-ui,sans-serif;line-height:1.5}
+.wrap{display:grid;grid-template-columns:330px 1fr;max-width:1500px;margin:0 auto}
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:#1E1540;color:#EDE7FD;padding:22px 16px}
+.brand{font-weight:800;font-size:19px;line-height:1.2}.brand small{display:block;color:#B6A6E6;font-weight:600;font-size:12px;margin-top:6px;letter-spacing:.04em}
+.ov{margin:16px 6px}.ovbar{height:8px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.ovbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9D7BFF,#34D399);transition:.3s}
+.ovn{font-size:12px;color:#B6A6E6;margin-top:6px;font-family:monospace}
+nav{display:flex;flex-direction:column;gap:2px;margin-top:10px}
+.nav-i{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;color:#EDE7FD;text-decoration:none;
+  padding:9px 10px;border-radius:9px;font-size:13px;font-weight:600}
+.nav-i:hover{background:rgba(255,255,255,.07)}.nav-i.active{background:var(--acc)}
+.nn{font-family:monospace;color:#B6A6E6;font-size:12px}.nav-i.active .nn{color:#fff}
+main{padding:26px clamp(16px,3vw,40px) 90px}
+.lead h1{font-size:34px;font-weight:800;margin:0}.lead p{color:var(--mut);max-width:70ch;margin:8px 0 0}
+.station{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden;scroll-margin-top:14px}
+.chrome{display:flex;align-items:center;gap:8px;background:#ECE7FB;padding:10px 14px;border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%}.dot.r{background:#ED6A5E}.dot.y{background:#F4BF4F}.dot.g{background:#61C554}
+.addr{flex:1;background:#fff;border:1px solid #d9d2ec;border-radius:8px;padding:6px 12px;font-family:monospace;font-size:13px;color:#4C3A78;margin:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lock{opacity:.6;margin-right:6px}
+.sbody{padding:24px 28px}
+.snum{color:var(--acc);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.station h2{font-size:26px;margin:6px 0 8px}
+.goal{color:var(--mut);font-size:16px;margin:0 0 14px;max-width:80ch}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;margin:10px 0}
+.ck{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;cursor:pointer}
+.ck input{position:absolute;opacity:0}
+.box{margin-top:2px;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;flex:none;position:relative}
+.ck input:checked+.box{background:var(--good);border-color:var(--good)}
+.ck input:checked+.box:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.txt{font-size:16.5px} .txt:before{content:counter(s) ". ";font-family:monospace;color:var(--mut)}
+.ck input:checked~.txt{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.code{margin:6px 0 0 34px}
+code{font-family:'DejaVu Sans Mono',monospace;font-size:14px;background:#f1ecfb;color:var(--acc);padding:2px 8px;border-radius:5px;word-break:break-word}
+.cp{cursor:pointer}.cp:hover{outline:1px solid var(--acc)}.cp.copied{background:var(--good);color:#fff}
+.deliv{margin:16px 0 0;padding:12px 16px;border-left:3px solid var(--good);background:#eefaf4;border-radius:0 8px 8px 0;font-size:15.5px}
+.verify{margin:12px 0 0;background:#F7F5FF;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15.5px}
+.vh{color:var(--acc);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-bottom:6px}
+.sprog{display:flex;align-items:center;gap:12px;margin-top:16px}
+.sbar{flex:1;height:7px;border-radius:5px;background:var(--line);overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--good);transition:.3s}
+.sprog span{font-family:monospace;font-size:13px;color:var(--mut)}
+.action{margin-left:auto;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px}
+.action:hover{background:var(--acc2)}
+.chip{font-weight:700;font-size:12px;padding:2px 10px;border-radius:14px;white-space:nowrap}
+.chip.gh{background:#1f2328;color:#fff}.chip.cto{background:#0b6bcb;color:#fff}.chip.ss{background:#0f7b55;color:#fff}
+.chip.ag{background:#6D28D9;color:#fff}.chip.cl{background:#B45309;color:#fff}.chip.loc{background:#6b4fd0;color:#fff}
+.chiptop{margin-left:auto}
+#cursor{position:fixed;width:26px;height:26px;z-index:999;pointer-events:none;display:none}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{position:static;height:auto}}
+</style></head><body>
+<div class="wrap">
+ <aside class="side">
+  <div class="brand">Incident Response &amp; Recovery<small>CPS 5981 · Unit 14 · Lab · 20 points</small></div>
+  <div class="ov"><div class="ovbar"><i id="ovbar"></i></div><div class="ovn" id="ovn">0 / 0 steps</div></div>
+  <nav id="nav"><a class="nav-i" href="#setup"><span class="nn">00</span><span class="nt">Set up the four online labs</span><span class="chip gh">GitHub</span></a><a class="nav-i" href="#declare"><span class="nn">01</span><span class="nt">Declare the incident at minute zero</span><span class="chip gh">GitHub</span></a><a class="nav-i" href="#contain"><span class="nn">02</span><span class="nt">Contain — cut the attacker's reach</span><span class="chip cl">Cloud console</span></a><a class="nav-i" href="#preserve"><span class="nn">03</span><span class="nt">Preserve before you remediate</span><span class="chip gh">GitHub</span></a><a class="nav-i" href="#rotate"><span class="nn">04</span><span class="nt">Rotate every exposed credential</span><span class="chip gh">GitHub</span></a><a class="nav-i" href="#rebuild"><span class="nn">05</span><span class="nt">Rebuild from verified source — not rollback</span><span class="chip gh">GitHub</span></a><a class="nav-i" href="#shipshield"><span class="nn">06</span><span class="nt">Verify the rebuild is clean</span><span class="chip ss">ShipShield</span></a><a class="nav-i" href="#restore"><span class="nn">07</span><span class="nt">Restore to a known-good point</span><span class="chip loc">Two clouds</span></a><a class="nav-i" href="#ctoscore"><span class="nn">08</span><span class="nt">Verify recovery readiness moved</span><span class="chip cto">CTOScore</span></a><a class="nav-i" href="#postmortem"><span class="nn">09</span><span class="nt">Blameless postmortem, mapped to controls</span><span class="chip ag">AssuranceGraph</span></a><a class="nav-i" href="#submit"><span class="nn">10</span><span class="nt">Assemble the incident record and submit</span><span class="chip gh">GitHub</span></a></nav>
+  <div style="margin:14px 6px;display:flex;gap:8px">
+    <button id="reset" style="font:inherit;font-weight:600;font-size:13px;background:transparent;border:1px solid #6b5aa6;color:#EDE7FD;border-radius:8px;padding:7px 12px;cursor:pointer">Reset progress</button>
+  </div>
+ </aside>
+ <main>
+  <div class="lead"><h1>Unit 14 Laboratory — Incident Response &amp; Recovery</h1>
+   <p>Eleven stations. A compromised dependency is live. You declare and run the incident, contain and preserve before you
+   remediate, rotate and rebuild from verified source, restore safely, and write a blameless postmortem — verifying each step
+   online with GitHub, ShipShield, CTOScore and AssuranceGraph. Progress is saved in this browser.</p></div>
+  <section class="station" id="setup">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/new</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 00</div>
+            <h2>Set up the four online labs</h2>
+            <p class="goal">Create the accounts and the incident repository you will run the whole response from.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="setup-1"><span class="box"></span><span class="txt">Create a free GitHub account and a new repository named gaaic-unit14-incident (the compromised dependency is inert and safe).</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="setup-2"><span class="box"></span><span class="txt">Add an incident issue template with the four roles, a severity field, and a running timeline.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">.github/ISSUE_TEMPLATE/incident.md</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="setup-3"><span class="box"></span><span class="txt">Sign in to ShipShield, CTOScore and AssuranceGraph and connect this repository to each.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="setup-4"><span class="box"></span><span class="txt">Open the Codespace so the environment is warm.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">git clone https://github.com/&lt;you&gt;/gaaic-unit14-incident &amp;&amp; cd gaaic-unit14-incident</code></div></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>Four signed-in tabs and a repo with an incident template.</code></div>
+            <div class="verify"><div class="vh">Verify online</div><b>GitHub</b> repo + template · <b>ShipShield</b>, <b>CTOScore</b>, <b>AssuranceGraph</b> connected.</div>
+            <div class="sprog"><div class="sbar"><i data-s="setup"></i></div><span data-sn="setup"></span>
+              <a class="action" href="https://github.com/new" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section><section class="station" id="declare">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/<you>/gaaic-unit14-incident/issues/new?template=incident.md</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 01</div>
+            <h2>Declare the incident at minute zero</h2>
+            <p class="goal">Open the log and assign roles before any technical work — command is a role, not a rank.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="declare-1"><span class="box"></span><span class="txt">Open the incident issue from the template. This starts the timeline at minute zero.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="declare-2"><span class="box"></span><span class="txt">Assign the four roles out loud and record them: Commander, Comms, Operations, Scribe.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">IC / Comms / Ops / Scribe</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="declare-3"><span class="box"></span><span class="txt">Set severity using the model (SEV-1 confirmed compromise → wake now, 30-min updates).</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">SEV-1 / SEV-2 / SEV-3</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="declare-4"><span class="box"></span><span class="txt">State the preserve-first rule in the issue: nothing is remediated until state and logs are preserved.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>Incident issue opened = incident-timeline.md (minute zero).</code></div>
+            <div class="verify"><div class="vh">Verify online</div>The issue shows roles, severity, and a timeline with a real minute-zero timestamp.</div>
+            <div class="sprog"><div class="sbar"><i data-s="declare"></i></div><span data-sn="declare"></span>
+              <a class="action" href="https://github.com/<you>/gaaic-unit14-incident/issues/new?template=incident.md" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section><section class="station" id="contain">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>console.aws.amazon.com  ·  console.cloud.google.com</div><div class="chiptop"><span class="chip cl">Cloud console</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 02</div>
+            <h2>Contain — cut the attacker's reach</h2>
+            <p class="goal">Isolate the compromised identity and resources without destroying evidence.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="contain-1"><span class="box"></span><span class="txt">Disable the compromised service account / key; revoke active sessions and tokens.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="contain-2"><span class="box"></span><span class="txt">Network-isolate or quarantine the affected hosts/containers — keep them RUNNING, do not delete.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="contain-3"><span class="box"></span><span class="txt">Freeze deployments and CI releases for the affected service.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="contain-4"><span class="box"></span><span class="txt">Record the exact time of each containment action in the incident issue.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>containment.md — what you isolated, and when.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Reach is cut (identity disabled, sessions revoked) and the evidence is still alive.</div>
+            <div class="sprog"><div class="sbar"><i data-s="contain"></i></div><span data-sn="contain"></span>
+              <a class="action" href="https://console.aws.amazon.com" target="_blank" rel="noopener">Open consoles ↗</a></div>
+          </div>
+        </section><section class="station" id="preserve">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/<you>/gaaic-unit14-incident/blob/main/containment.md</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 03</div>
+            <h2>Preserve before you remediate</h2>
+            <p class="goal">Snapshot state and logs before anything changes — this keeps 'how far did it go?' answerable.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="preserve-1"><span class="box"></span><span class="txt">Snapshot disks/volumes; capture memory where feasible; export container images by digest.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="preserve-2"><span class="box"></span><span class="txt">Copy relevant logs to a write-once (WORM) sink the compromised identity cannot reach.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="preserve-3"><span class="box"></span><span class="txt">Hash the evidence set on collection and record a chain-of-custody note.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">sha256sum evidence/* &gt; evidence/SHA256SUMS</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="preserve-4"><span class="box"></span><span class="txt">Record that the preserve gate was passed before any remediation.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>containment.md + hashed evidence set + custody note.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Snapshots and logs are copied out and hashed BEFORE eradication begins.</div>
+            <div class="sprog"><div class="sbar"><i data-s="preserve"></i></div><span data-sn="preserve"></span>
+              <a class="action" href="https://github.com/<you>/gaaic-unit14-incident/blob/main/containment.md" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section><section class="station" id="rotate">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/<you>/gaaic-unit14-incident/blob/main/rotation-rebuild.md</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 04</div>
+            <h2>Rotate every exposed credential</h2>
+            <p class="goal">Assume everything the compromised identity could reach is burned.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="rotate-1"><span class="box"></span><span class="txt">List every credential class the identity held or could read: API keys, signing keys, tokens, secrets.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="rotate-2"><span class="box"></span><span class="txt">Rotate them all; revoke the old ones and confirm no fallback use.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="rotate-3"><span class="box"></span><span class="txt">Scan history for leaked copies of secrets (feeds the ShipShield check).</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="rotate-4"><span class="box"></span><span class="txt">Record which builds are affected and which environments run them.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">rotation-rebuild.md</code></div></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>rotation-rebuild.md — rotation record + affected builds.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Every reachable credential rotated; old keys denied; affected builds identified.</div>
+            <div class="sprog"><div class="sbar"><i data-s="rotate"></i></div><span data-sn="rotate"></span>
+              <a class="action" href="https://github.com/<you>/gaaic-unit14-incident/blob/main/rotation-rebuild.md" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section><section class="station" id="rebuild">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/<you>/gaaic-unit14-incident/actions</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 05</div>
+            <h2>Rebuild from verified source — not rollback</h2>
+            <p class="goal">If the implant is in the artifact, the previous release may carry it. Rebuild from known-good source.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="rebuild-1"><span class="box"></span><span class="txt">Rebuild the artifact from a known-good source commit with pinned, verified dependencies.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="rebuild-2"><span class="box"></span><span class="txt">Produce build provenance / attestation in CI (SLSA); enforce it at deploy.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">attestation: slsa-provenance</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="rebuild-3"><span class="box"></span><span class="txt">Confirm the Actions run is green and the provenance is attached to the release.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="rebuild-4"><span class="box"></span><span class="txt">Do NOT roll back to the prior release by default — record why in rotation-rebuild.md.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>rotation-rebuild.md — from-source rebuild + provenance.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>A fresh artifact built from source, with provenance — not the pre-incident release.</div>
+            <div class="sprog"><div class="sbar"><i data-s="rebuild"></i></div><span data-sn="rebuild"></span>
+              <a class="action" href="https://github.com/<you>/gaaic-unit14-incident/actions" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section><section class="station" id="shipshield">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>app.shipshield.io/scan/gaaic-unit14-incident</div><div class="chiptop"><span class="chip ss">ShipShield</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 06</div>
+            <h2>Verify the rebuild is clean</h2>
+            <p class="goal">Prove the rebuilt artifact carries no implant, no secrets and no PII before it ships.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="shipshield-1"><span class="box"></span><span class="txt">Run a ShipShield scan on the rebuilt artifact and the repository.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="shipshield-2"><span class="box"></span><span class="txt">Confirm no implant, no secrets, and no PII; fix anything flagged and re-scan.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="shipshield-3"><span class="box"></span><span class="txt">Export the ship verdict and attach it to the incident record.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">evidence/shipshield-verdict.pdf</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="shipshield-4"><span class="box"></span><span class="txt">Only after a clean verdict do you proceed to full restore.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>ShipShield clean verdict (attached).</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Verdict is clean: the from-source rebuild is proven free of the implant.</div>
+            <div class="sprog"><div class="sbar"><i data-s="shipshield"></i></div><span data-sn="shipshield"></span>
+              <a class="action" href="https://app.shipshield.io/scan/gaaic-unit14-incident" target="_blank" rel="noopener">Open ShipShield ↗</a></div>
+          </div>
+        </section><section class="station" id="restore">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>console.aws.amazon.com  ·  console.cloud.google.com</div><div class="chiptop"><span class="chip loc">Two clouds</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 07</div>
+            <h2>Restore to a known-good point</h2>
+            <p class="goal">Meet your RTO and RPO without reintroducing the compromise — compare the primitives on two clouds.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="restore-1"><span class="box"></span><span class="txt">Define RTO (how fast) and RPO (how much data loss) for the service.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">RTO / RPO</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="restore-2"><span class="box"></span><span class="txt">Restore from an IMMUTABLE backup to a point before the compromise (AWS Object Lock / GCP bucket lock).</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="restore-3"><span class="box"></span><span class="txt">Use point-in-time restore for data stores (RDS/DynamoDB PITR · Cloud SQL PITR).</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="restore-4"><span class="box"></span><span class="txt">Record which platform could meet RTO/RPO and what you had to enable first.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">rotation-rebuild.md</code></div></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>Restore record + RTO/RPO met on two clouds.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Service restored to a verified known-good point, within RTO/RPO, implant gone.</div>
+            <div class="sprog"><div class="sbar"><i data-s="restore"></i></div><span data-sn="restore"></span>
+              <a class="action" href="https://console.aws.amazon.com" target="_blank" rel="noopener">Open consoles ↗</a></div>
+          </div>
+        </section><section class="station" id="ctoscore">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>app.ctoscore.com/assessment/gaaic-unit14-incident</div><div class="chiptop"><span class="chip cto">CTOScore</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 08</div>
+            <h2>Verify recovery readiness moved</h2>
+            <p class="goal">Show the response improved measured posture, not just intentions.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="ctoscore-1"><span class="box"></span><span class="txt">Run a CTOScore assessment BEFORE the exercise (baseline recovery readiness). Save it.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="ctoscore-2"><span class="box"></span><span class="txt">After recovery, run a second assessment.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="ctoscore-3"><span class="box"></span><span class="txt">Read the Resilience / Recovery and Security domains: RTO/RPO defined? backups immutable?</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="ctoscore-4"><span class="box"></span><span class="txt">Export the before/after summary into the incident record.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">evidence/ctoscore-before-after.pdf</code></div></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>CTOScore before/after (attached).</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Recovery-readiness score rises once backups are immutable and RTO/RPO are defined.</div>
+            <div class="sprog"><div class="sbar"><i data-s="ctoscore"></i></div><span data-sn="ctoscore"></span>
+              <a class="action" href="https://app.ctoscore.com/assessment/gaaic-unit14-incident" target="_blank" rel="noopener">Open CTOScore ↗</a></div>
+          </div>
+        </section><section class="station" id="postmortem">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>app.assurancegraph.ai/incident/gaaic-unit14-incident</div><div class="chiptop"><span class="chip ag">AssuranceGraph</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 09</div>
+            <h2>Blameless postmortem, mapped to controls</h2>
+            <p class="goal">Turn the incident into assurance evidence: what the controls did under pressure.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="postmortem-1"><span class="box"></span><span class="txt">Write postmortem.md: summary, timeline, contributing factors (plural, systemic), what went well.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">postmortem.md</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="postmortem-2"><span class="box"></span><span class="txt">Write fewer actions, each with an OWNER and a DATE — open each as a tracked GitHub issue.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">owner: @you  due: &lt;date&gt;</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="postmortem-3"><span class="box"></span><span class="txt">In AssuranceGraph, map each contributing factor and action item to the control it repairs.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="postmortem-4"><span class="box"></span><span class="txt">Confirm every mapping is tracked to closure — the postmortem is now assurance evidence.</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>postmortem.md + controls mapped and tracked to closure.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Root cause is systemic; every action is owned, dated, and mapped to a control.</div>
+            <div class="sprog"><div class="sbar"><i data-s="postmortem"></i></div><span data-sn="postmortem"></span>
+              <a class="action" href="https://app.assurancegraph.ai/incident/gaaic-unit14-incident" target="_blank" rel="noopener">Open AssuranceGraph ↗</a></div>
+          </div>
+        </section><section class="station" id="submit">
+          <div class="chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="addr"><span class="lock">🔒</span>github.com/<you>/gaaic-unit14-incident/compare</div><div class="chiptop"><span class="chip gh">GitHub</span></div></div>
+          <div class="sbody">
+            <div class="snum">Station 10</div>
+            <h2>Assemble the incident record and submit</h2>
+            <p class="goal">Hand someone else exactly what they need to trust the response.</p>
+            <ol class="steps"><li class="step"><label class="ck"><input type="checkbox" data-k="submit-1"><span class="box"></span><span class="txt">Assemble the four deliverables: incident-timeline.md, containment.md, rotation-rebuild.md, postmortem.md.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="submit-2"><span class="box"></span><span class="txt">Confirm the evidence hashes verify.</span></label><div class="code"><code class="cp" role="button" tabindex="0" title="click to copy">sha256sum -c evidence/SHA256SUMS</code></div></li><li class="step"><label class="ck"><input type="checkbox" data-k="submit-3"><span class="box"></span><span class="txt">Open a pull request from feature/unit14 with all four artifacts and the verdicts attached.</span></label></li><li class="step"><label class="ck"><input type="checkbox" data-k="submit-4"><span class="box"></span><span class="txt">Submit the PR link to the LMS with Analysis Memo 14 (2 pages).</span></label></li></ol>
+            <div class="deliv"><b>Deliverable.</b> <code>PR with 4 artifacts + ShipShield/CTOScore/AssuranceGraph evidence.</code></div>
+            <div class="verify"><div class="vh">Verify online</div>Green rebuild, clean ShipShield, CTOScore before/after, controls tracked to closure.</div>
+            <div class="sprog"><div class="sbar"><i data-s="submit"></i></div><span data-sn="submit"></span>
+              <a class="action" href="https://github.com/<you>/gaaic-unit14-incident/compare" target="_blank" rel="noopener">Open GitHub ↗</a></div>
+          </div>
+        </section>
+ </main>
+</div>
+<div id="cursor"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l6 15 2.3-6.2L18.5 8z" fill="#111" stroke="#fff" stroke-width="1.3"/></svg></div>
+<script>
+(function(){
+ var LS="u14lab-v1";
+ function get(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}}
+ function put(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+ var state=get();
+ var boxes=[].slice.call(document.querySelectorAll('input[data-k]'));
+ boxes.forEach(function(b){ if(state[b.dataset.k])b.checked=true;
+   b.addEventListener('change',function(){state[b.dataset.k]=b.checked;put(state);refresh();}); });
+ function refresh(){
+   var done=boxes.filter(function(b){return b.checked}).length;
+   document.getElementById('ovbar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+   document.getElementById('ovn').textContent=done+' / '+boxes.length+' steps';
+   document.querySelectorAll('.station').forEach(function(sec){
+     var bs=[].slice.call(sec.querySelectorAll('input[data-k]'));var d=bs.filter(function(b){return b.checked}).length;
+     var bar=sec.querySelector('[data-s]');var n=sec.querySelector('[data-sn]');
+     if(bar)bar.style.width=(d/bs.length*100)+'%'; if(n)n.textContent=d+'/'+bs.length;
+   });
+ }
+ refresh();
+ document.getElementById('reset').onclick=function(){state={};put(state);boxes.forEach(function(b){b.checked=false});refresh();};
+ document.addEventListener('click',function(e){var c=e.target.closest('.cp');if(!c)return;
+   var t=c.textContent;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject())
+   .then(function(){c.classList.add('copied');setTimeout(function(){c.classList.remove('copied')},700)})
+   .catch(function(){try{var r=document.createRange();r.selectNodeContents(c);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(_){}});});
+ var links={};[].forEach.call(document.querySelectorAll('.nav-i'),function(l){links[l.getAttribute('href').slice(1)]=l});
+ var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){for(var k in links)links[k].classList.remove('active');var l=links[en.target.id];if(l)l.classList.add('active');}});},{rootMargin:'-20% 0px -70% 0px'});
+ document.querySelectorAll('.station').forEach(function(s){obs.observe(s)});
+})();
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "tool_status": "LOCAL_SIMULATION_ONLY",
+  "verdict": "CLEAN",
+  "implant": "not_detected",
+  "secrets": "not_detected",
+  "pii": "not_detected",
+  "findings": []
+}

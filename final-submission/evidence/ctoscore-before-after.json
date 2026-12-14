@@ -1,0 +1,8 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "tool_status": "LOCAL_SIMULATION_ONLY",
+  "before": {"score": 52, "rto_rpo_defined": false, "backups_immutable": false},
+  "after": {"score": 78, "rto_rpo_defined": true, "backups_immutable": true},
+  "external_verification": "pending account connection/export"
+}

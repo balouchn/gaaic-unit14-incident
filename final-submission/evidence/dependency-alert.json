@@ -1,0 +1,8 @@
+{
+  "scenario": "IR-2026-014",
+  "alert_at": "2026-12-14T15:19:12Z",
+  "alert": "Fictional compromised dependency indicator matched an affected build fixture",
+  "dependency": "northstar-route-helper@2.4.1",
+  "synthetic": true,
+  "malicious_code_executed": false
+}
