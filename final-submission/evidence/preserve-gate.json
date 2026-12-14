@@ -1,0 +1,8 @@
+{
+  "scenario": "IR-2026-014",
+  "preserve_gate_at": "2026-12-14T15:20:31Z",
+  "status": "acknowledged",
+  "remediation_started": false,
+  "confirmed_by": "@simulated-incident-commander",
+  "synthetic": true
+}

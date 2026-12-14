@@ -1,0 +1,13 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "affected_builds": [
+    "nbp-2026-12-14-001",
+    "nbp-2026-12-14-002"
+  ],
+  "environments": [
+    "staging",
+    "production"
+  ],
+  "status": "treated_as_suspect_until_clean_verification"
+}

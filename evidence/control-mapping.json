@@ -1,0 +1,12 @@
+{
+  "scenario": "IR-2026-014",
+  "synthetic": true,
+  "tool_status": "LOCAL_SIMULATION_ONLY",
+  "mappings": [
+    {"factor": "Dependency digest not enforced", "control": "CM-14 / supply-chain artifact integrity", "action_issue": "TBD-014-1", "status": "open"},
+    {"factor": "Build identity had excess reach", "control": "AC-6 / least privilege", "action_issue": "TBD-014-2", "status": "open"},
+    {"factor": "Pre-incident artifact lacked adequate provenance", "control": "SA-11 / build verification", "action_issue": "TBD-014-1", "status": "open"},
+    {"factor": "Immutable backup/PITR inconsistent", "control": "CP-9 / contingency backup", "action_issue": "TBD-014-3", "status": "open"}
+  ],
+  "external_verification": "pending AssuranceGraph account connection"
+}
