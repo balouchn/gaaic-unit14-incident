@@ -1,7 +1,7 @@
 # Evidence SHA-256 manifest
 # Generated in the controlled Unit 14 simulation
 67e46e0b38cfe4f69b61c6f675f238659230cd9c6426aa0f987808047c994945  evidence/containment-actions.json
-f99d9af9d79941d1b9dc3ef06746ca4d2d05f9062a0b45c1d36f7ea9fd12ea1d  evidence/control-mapping.json
+88f17db9ecd722ac9d0d78039f3cda18382d0f5a1012386129e608ccaa970b11  evidence/control-mapping.json
 489875bbb61b16680032a2022d71ab2193deceb1ad65d9fb4b7538ef1bdad5fa  evidence/ctoscore-before-after.json
 8ab0f27290b03c1981b2037f45e4fd7d1ff5aa9a69150e16c6c37173bbb5a1ec  evidence/ctoscore-before-after.pdf
 aae4d58d9ede548739c49926096a5d2ed2238e12dcdc3e6173031f5fe92a8ebc  evidence/custody.md

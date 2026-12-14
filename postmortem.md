@@ -26,8 +26,8 @@
 ## Action items (fewer, each OWNED and DATED, tracked to closure)
 | Action | Owner | Due | Control repaired | AssuranceGraph status |
 |--------|-------|-----|------------------|-----------------------|
-| Enforce pinned dependency digests and signed provenance at deployment | @balouchn | 2027-01-15 | Supply-chain artifact integrity / CM-14 | open — Issue `TBD-014-1` |
-| Implement workload-scoped credentials and remove standing release privileges | @balouchn | 2027-01-22 | Least privilege / AC-6 | open — Issue `TBD-014-2` |
-| Enable immutable backups and PITR in both cloud profiles; add quarterly restore testing | @balouchn | 2027-01-29 | Contingency data protection / CP-9 | open — Issue `TBD-014-3` |
+| Enforce pinned dependency digests and signed provenance at deployment | @balouchn | 2027-01-15 | Supply-chain artifact integrity / CM-14 | open — Issue [#2](https://github.com/balouchn/gaaic-unit14-incident/issues/2) |
+| Implement workload-scoped credentials and remove standing release privileges | @balouchn | 2027-01-22 | Least privilege / AC-6 | open — Issue [#3](https://github.com/balouchn/gaaic-unit14-incident/issues/3) |
+| Enable immutable backups and PITR in both cloud profiles; add quarterly restore testing | @balouchn | 2027-01-29 | Contingency data protection / CP-9 | open — Issue [#4](https://github.com/balouchn/gaaic-unit14-incident/issues/4) |
 
 > Trap avoided: no one-person root cause and no ownerless actions. Every action is owned and dated.

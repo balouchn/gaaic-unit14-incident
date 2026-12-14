@@ -30,6 +30,6 @@ labels: incident
 - External message (hour two) — not required in the controlled exercise
 
 ## Action items (each becomes a tracked issue: owner + due date)
-- [ ] owner: @balouchn due: 2027-01-15 control: signed provenance/digest enforcement
-- [ ] owner: @balouchn due: 2027-01-22 control: least privilege
-- [ ] owner: @balouchn due: 2027-01-29 control: immutable backup/PITR
+- [ ] owner: @balouchn due: 2027-01-15 control: signed provenance/digest enforcement — #2
+- [ ] owner: @balouchn due: 2027-01-22 control: least privilege — #3
+- [ ] owner: @balouchn due: 2027-01-29 control: immutable backup/PITR — #4
